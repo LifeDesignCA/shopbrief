@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lifedesignca.github.io/shopbrief/sitemap.xml
