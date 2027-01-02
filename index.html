@@ -8,6 +8,24 @@
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="lhxMr08TwkOQG-QisxUm_VLSlwOJ2z8-3F_6SFVjE1g" />
   <link rel="canonical" href="https://lifedesignca.github.io/shopbrief/" />
+  <link rel="alternate" hreflang="fr" href="https://lifedesignca.github.io/shopbrief/" />
+  <link rel="alternate" hreflang="en" href="https://lifedesignca.github.io/shopbrief/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://lifedesignca.github.io/shopbrief/en/" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("lang");
+        if (q === "fr" || q === "en") localStorage.setItem("sb_lang", q);
+        var pref = localStorage.getItem("sb_lang");
+        var isBot = /bot|crawl|spider|slurp|google|bing|duckduck/i.test(navigator.userAgent || "");
+        var browserLang = (navigator.language || "en").toLowerCase();
+        if (!isBot && (pref === "en" || (!pref && !browserLang.startsWith("fr")))) {
+          window.location.replace("./en/" + (window.location.hash || ""));
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_CA" />
   <meta property="og:site_name" content="ShopBrief" />
@@ -53,7 +71,13 @@
         <a href="#pricing">Tarifs</a>
         <a href="privacy.html">Confidentialité</a>
       </nav>
-      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/hgfkcgmjicgbddlbleocgjddfebjbblg" target="_blank" rel="noopener noreferrer">Installer sur Chrome</a>
+      <div class="nav-actions">
+        <div class="lang-switch" aria-label="Langue">
+          <a href="?lang=fr" class="active">FR</a>
+          <a href="en/?lang=en">EN</a>
+        </div>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/hgfkcgmjicgbddlbleocgjddfebjbblg" target="_blank" rel="noopener noreferrer">Installer sur Chrome</a>
+      </div>
     </div>
   </header>
 
